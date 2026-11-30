@@ -24,6 +24,12 @@ const footerCols = [
   ],
 ];
 
+const portalLinks = [
+  { href: 'https://cfp.gosim.org/', label: t('footer.cfp') },
+  { href: 'https://create.gosim.org/', label: t('footer.create') },
+  { href: 'https://spotlight.gosim.org/', label: t('footer.spotlight') },
+];
+
 // Social profiles (icon path data ported from the GOSIM.org footer).
 const socials = [
   {
@@ -61,7 +67,7 @@ const socials = [
 
 <footer class="mt-12 border-t border-line bg-mist/40">
   <div class="px-5 py-16 sm:px-8 lg:px-[72px]">
-    <div class="grid gap-12 md:grid-cols-[minmax(16rem,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-x-8 lg:gap-x-12">
+    <div class="grid gap-12 lg:grid-cols-[minmax(16rem,1fr)_auto_minmax(16rem,1fr)] lg:items-start lg:gap-x-6 xl:gap-x-12">
       <!-- Brand + social -->
       <div class="max-w-xs">
         <img src="/logo.svg" alt="GOSIM" width="112" height="32" class="w-28" />
@@ -86,18 +92,35 @@ const socials = [
         </div>
       </div>
 
-      <div class="flex gap-4 sm:gap-10 lg:gap-14 xl:gap-20">
-        {
-          footerCols.map((col) => (
+      <div class="grid grid-cols-2 gap-x-5 gap-y-6 sm:flex sm:gap-x-8 lg:contents">
+        <div class="contents lg:flex lg:gap-x-8 xl:gap-x-12">
+          {footerCols.map((col) => (
             <nav class="flex flex-col gap-2 text-base">
-              {col.map((l) => (
-                <a href={l.href} class="text-muted transition-colors hover:text-teal">
-                  {l.label}
+              {col.map((link) => (
+                <a href={link.href} class="text-muted transition-colors hover:text-teal">
+                  {link.label}
                 </a>
               ))}
             </nav>
-          ))
-        }
+          ))}
+        </div>
+
+        <div class="contents lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-6">
+          <div class="hidden w-2 shrink-0 sm:block lg:w-auto" aria-hidden="true"></div>
+          <nav class="flex flex-col gap-2 text-base">
+            {portalLinks.map((link) => (
+              <a href={link.href} target="_blank" rel="noopener noreferrer"
+                class="flex items-start gap-1.5 text-muted transition-colors hover:text-teal">
+                {link.label}
+                <svg class="mt-1 size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 5h6v6m0-6-9 9m9-1v6H5V5h6" />
+                </svg>
+                <span class="sr-only"> ({t('footer.newTab')})</span>
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
     </div>
 

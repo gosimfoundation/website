@@ -23,6 +23,13 @@ const posts = (await getCollection('blog', ({ data }) => data.lang === lang && !
 const events = await getLocalizedEvents(lang);
 const upcomingEvents = events.filter((e) => e.data.status === 'upcoming');
 const pastEvents = events.filter((e) => e.data.status === 'past');
+const heroLinks = [
+  {
+    href: upcomingEvents.length ? '#upcoming' : localizedPath('/events/', lang),
+    label: t(upcomingEvents.length ? 'nav.upcoming' : 'nav.highlights'),
+  },
+  { href: localizedPath('/galleries/', lang), label: t('nav.galleries') },
+];
 
 // timeZone: 'UTC' — frontmatter dates parse as UTC midnight, so formatting in
 // the viewer's local zone would render the previous day west of Greenwich.
@@ -80,10 +87,12 @@ const spotlightIcons = [
     ></h1>
     <p class="mt-6 max-w-md text-lg text-muted">{c.hero.subtitle}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href={upcomingEvents.length ? '#upcoming' : localizedPath('/events/', lang)} class="tech-label inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-ink transition-all hover:gap-3">
-        {t(upcomingEvents.length ? 'nav.upcoming' : 'nav.highlights')}
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </a>
+      {heroLinks.map(({ href, label }) => (
+        <a href={href} class="tech-label inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-ink transition-all hover:gap-3">
+          {label}
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      ))}
     </div>
   </div>
 
