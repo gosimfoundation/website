@@ -52,16 +52,10 @@ The `.astro` markup reads these through `t()` and `c.stories.*`, so scopes 1 and
 
 ---
 
-## 2. `m-yuan.jpeg` is upscaled on retina
+## 2. Michael Yuan’s portrait resolution (resolved)
 
-**`src/assets/founders/m-yuan.jpeg`** — a **225×225** source (7.9 KB) rendered
-into a slot that requests `widths={[288, 576]}` (`src/components/Founders.astro:46`).
-Astro will not invent pixels, so the 288 and 576 variants are both soft, and
-visibly so next to the other founder portraits.
-
-**Not fixable in code — needs a higher-resolution original**, ideally ≥576px
-square so the 2× variant is genuine. Drop the full-resolution file in at the
-same path; the build downsizes it.
+The Community page uses the 427×427 original from GOSIM Hangzhou 2025
+at up to 104 CSS pixels, with responsive images up to 336 pixels wide.
 
 ---
 

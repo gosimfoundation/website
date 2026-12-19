@@ -58,6 +58,10 @@ export default defineConfig({
     '/zh/blogs/state-of-rust-ui-1': '/zh/blog/state-of-rust-ui',
     '/blogs': '/blog',
     '/zh/blogs': '/zh/blog',
+
+    // Keep existing links to the founders pointing at their new section.
+    '/founders': '/community/#founders',
+    '/zh/founders': '/zh/community/#founders',
   },
 
   integrations: [mdx(), sitemap()],

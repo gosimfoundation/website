@@ -58,13 +58,13 @@ export function localeSwitchPaths(
   url: URL
 ): Array<{ lang: Lang; label: string; href: string; isCurrent: boolean }> {
   const current = getLangFromUrl(url);
-  const segments = url.pathname.split('/').filter(Boolean);
-  const rest = (current === defaultLang ? segments : segments.slice(1)).join('/');
+  // Keep the trailing slash so directory routes match their navigation links.
+  const path = current === defaultLang ? url.pathname : url.pathname.slice(current.length + 1) || '/';
 
   return (Object.keys(languages) as Lang[]).map((lang) => ({
     lang,
     label: languages[lang],
-    href: localizedPath(`/${rest}`, lang),
+    href: localizedPath(path, lang),
     isCurrent: lang === current,
   }));
 }

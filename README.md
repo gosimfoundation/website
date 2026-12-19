@@ -18,7 +18,7 @@ Open-Campus palette), and a bilingual (English / Chinese) content model.
 - **[Three.js](https://threejs.org)** — the animated Blue-Marble globe (hover to spin faster)
 - **i18n** — English (default, `/`) and Chinese (`/zh/`); French-ready
 
-> Content & assets (fonts, logo, founder photos, event/city imagery) originate
+> Original content & assets (fonts, logo, founder photos, event/city imagery) originate
 > from sibling repos **`../GOSIM.org`** (main content) and **`../shenzhen2026`**
 > (Shenzhen event assets), used as **content sources only** — no styling or
 > framework from them is reused.
@@ -41,8 +41,8 @@ npm run dev        # http://localhost:4321
 Section flow: **Hero** (globe) → **Next event** (upcoming-event banner) →
 **About** (Global Nexus) → **Three Pillars** → **Events** (past conferences &
 workshops) → **Latest stories** (3 newest posts) → **Spotlights** →
-**Newsletter**. Standalone pages: `/founders` and `/privacy` (each with a `/zh`
-counterpart where noted below).
+**Newsletter**. The Community page lives at `/community/` and `/zh/community/`.
+Both legacy Founders URLs redirect to the corresponding `#founders` section.
 
 The stories section hides itself when the current locale has no posts, so a new
 locale never renders an empty shell.
@@ -58,15 +58,15 @@ src/
   content.config.ts     # collection schemas
   assets/               # build-optimized images (see "Images" below)
     events/             # event & city photos (skyline, Paris, Hangzhou, …)
-    founders/           # founder portraits
-  components/           # Globe, Home, Founders, SiteHeader/Footer,
+    community/          # member portraits
+  components/           # Globe, Home, Community, SiteHeader/Footer,
                         #   LanguagePicker (globe dropdown), cards, …
   layouts/BaseLayout.astro
   pages/                # routes — EN at /, ZH under /zh/
   i18n/
     ui.ts               # chrome strings (nav, footer, buttons)
     home.ts             # homepage section prose (bilingual)
-    founders.ts         # founders content (bilingual)
+    community.ts        # groups and profiles (bilingual)
     utils.ts            # locale helpers
   styles/global.css     # Tailwind import + design tokens + @font-face + effects
 public/                 # served verbatim, never optimized
@@ -114,14 +114,14 @@ only. `projects` and `galleries` back placeholder pages for now.
 ## i18n
 
 - **Section chrome & prose** is translated via `ui.ts` (short strings) and
-  `home.ts` / `founders.ts` (longer prose + arrays, keyed by locale).
-- **Pages**: EN at `/`, ZH under `/zh/`. Bilingual pages: home, founders.
+  `home.ts` / `community.ts` (longer prose + arrays, keyed by locale).
+- **Pages**: EN at `/`, ZH under `/zh/`. Both include the Community page.
 - **Still English on `/zh`**: event card content (from the English-only event
   Markdown, surfaced via fallback) and `/privacy`.
 
 **Add a locale (e.g. French):**
 1. Add `'fr'` to `locales` in `astro.config.mjs`.
-2. Add an `fr` block to `src/i18n/ui.ts`, `home.ts`, `founders.ts` (+ `fr` to `languages`).
+2. Add an `fr` block to `src/i18n/ui.ts`, `home.ts`, `community.ts` (+ `fr` to `languages`).
 3. Add `fr` to the `langEnum` in `src/content.config.ts`.
 4. Add pages under `src/pages/fr/`.
 

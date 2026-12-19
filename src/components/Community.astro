@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { communityGroups, communityPage } from '../i18n/community';
+import audience from '../assets/galleries/paris-2026/PZZ_6844.jpg';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const copy = communityPage[lang];
+---
+
+<BaseLayout title={`${copy.title} — GOSIM`} description={copy.description} image={audience} imageAlt={copy.photoAlt}>
+  <div class="pt-[78px]">
+    <header class="community-hero relative isolate overflow-hidden bg-ink px-5 py-9 text-paper sm:px-8 sm:py-10 lg:px-[72px] 2xl:py-12">
+      <Image src={audience} alt={copy.photoAlt} widths={[480, 768, 1024, 1400, 1800]} sizes="100vw"
+        format="webp" quality={82} loading="eager" fetchpriority="high"
+        class="absolute inset-0 -z-20 size-full object-cover object-[center_45%]" />
+      <h1 class="text-[clamp(2.5rem,12vw,4rem)] leading-none font-bold tracking-tight md:text-[clamp(4rem,6vw,5.5rem)]">
+        {copy.title}<span class="text-lime" aria-hidden="true">.</span>
+      </h1>
+      <p class="mt-4 max-w-lg text-pretty text-base leading-relaxed text-paper/95 sm:text-lg">{copy.intro}</p>
+    </header>
+
+    <div class="grid items-start px-5 sm:px-8 lg:grid-cols-[clamp(12rem,15.5vw,17rem)_minmax(0,1fr)] lg:gap-x-[3.5vw] lg:px-[72px] lg:pt-9">
+      <nav aria-label={copy.sections}
+        class="role-nav sticky z-10 -mx-5 min-w-0 border-b border-line bg-paper p-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-y-auto lg:border-0 lg:p-0 lg:pt-3">
+        <p class="tech-label mb-5 hidden ps-4 font-semibold text-teal lg:block">{copy.sections}</p>
+        <div class="relative flex justify-between overflow-x-auto sm:justify-start sm:gap-1 lg:flex-col lg:gap-1.5">
+          {communityGroups.map((group) => (
+            <a href={`#${group.id}`}
+              class="flex min-h-11 shrink-0 items-center justify-between gap-2 rounded-full px-1.5 text-xs font-medium whitespace-nowrap
+                transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal aria-[current=location]:bg-lime
+                min-[23rem]:px-2 min-[23rem]:text-[13px] min-[25rem]:text-sm sm:px-3 lg:min-h-12 lg:px-4 lg:text-base">
+              {group.title[lang]}
+              <span class="hidden font-mono text-sm font-normal tabular-nums text-ink/70 sm:block">{group.members.length}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <div class="min-w-0 space-y-6 pt-6 lg:pt-0">
+        {communityGroups.map((group, index) => (
+          <section id={group.id} aria-labelledby={`${group.id}-title`} class="role-group">
+            <h2 id={`${group.id}-title`} class="flex items-center gap-5 text-3xl leading-none font-semibold tracking-tight after:h-px after:flex-1 after:bg-ink/35 sm:text-4xl xl:text-[2.5rem]">
+              {group.title[lang]}
+            </h2>
+            <div class="divide-y divide-line">
+              {group.members.map((member) => {
+                const profile = member[lang];
+                return (
+                  <article class="person grid items-center gap-x-4 py-4 wrap-anywhere sm:gap-x-5 sm:py-[18px] xl:gap-x-6 2xl:py-5">
+                    <div class="portrait size-20 overflow-hidden rounded-full bg-mist sm:size-22 xl:size-24 2xl:size-26">
+                      <Image src={member.image} alt={profile.name} widths={[128, 192, 224, 336]}
+                        sizes={member.framing ? '156px' : '(min-width: 1280px) 104px, (min-width: 640px) 88px, 80px'}
+                        format="webp" quality={85} loading={index === 0 ? 'eager' : 'lazy'}
+                        class:list={['size-full object-cover', member.framing]} />
+                    </div>
+                    <div class="identity">
+                      <h3 class="text-2xl leading-tight font-semibold tracking-tight xl:text-[1.75rem]">{profile.name}</h3>
+                      <p class="mt-0.5 text-sm text-muted xl:text-base">{profile.affiliation}</p>
+                    </div>
+                    <div class="bio text-[15px]/6 text-ink/85 xl:text-base/relaxed">
+                      <p>{profile.bio}</p>
+                      {profile.more && (
+                        <details class="group mt-1">
+                          <summary class="inline-flex min-h-8 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-teal underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                            <span class="group-open:hidden">{copy.more}</span>
+                            <span class="hidden group-open:inline">{copy.less}</span>
+                            <span class="sr-only"> · {profile.name}</span>
+                            <svg aria-hidden="true" class="size-4 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="m5 9 7 7 7-7" />
+                            </svg>
+                          </summary>
+                          <p class="mt-1">{profile.more}</p>
+                        </details>
+                      )}
+                    </div>
+                    <a href={member.linkedIn} target="_blank" rel="noopener noreferrer"
+                      class="linkedin inline-flex min-h-8 w-fit items-center gap-1 text-sm font-semibold text-teal underline-offset-4 hover:underline">
+                      LinkedIn
+                      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M9 7h8v8" />
+                      </svg>
+                      <span class="sr-only"> · {profile.name} ({t('footer.newTab')})</span>
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .community-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--color-ink), #10242ad9 48%, #10242a99);
+  }
+
+  @media (min-width: 48rem) {
+    .community-hero::before {
+      background: linear-gradient(90deg, var(--color-ink), #10242adc min(32rem, 52%), #10242a00 max(80%, 44rem));
+    }
+  }
+
+  .role-nav {
+    top: 78px;
+  }
+
+  .role-group {
+    /* Leave room for the fixed header, the mobile role links and a small gap. */
+    scroll-margin-top: calc(78px + 3.75rem + 1.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .role-nav {
+      top: 7rem;
+      max-height: calc(100dvh - 8rem);
+    }
+    .role-group { scroll-margin-top: 7rem; }
+  }
+
+  /* All roles use the same tracks, regardless of how many people they have. */
+  .person {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "photo name" "photo link" "bio bio";
+  }
+  .portrait { grid-area: photo; }
+  .identity { grid-area: name; align-self: end; }
+  .linkedin { grid-area: link; align-self: start; }
+  .bio { grid-area: bio; margin-top: 0.625rem; }
+
+  @media (min-width: 48rem) {
+    .person {
+      grid-template-columns: auto clamp(12rem, 17.5vw, 14rem) minmax(0, 1fr);
+      grid-template-areas: "photo name bio" "photo link bio";
+    }
+    .bio { margin-top: 0; }
+  }
+
+  @media (min-width: 96rem) {
+    .person {
+      grid-template-columns: auto minmax(14rem, 21%) minmax(0, 1fr) auto;
+      grid-template-areas: "photo name bio link";
+      column-gap: clamp(1.5rem, 2vw, 3rem);
+    }
+    .identity, .linkedin { align-self: center; }
+    .linkedin { min-height: 2.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.role-nav')!;
+  const links = Array.from(nav.querySelectorAll('a'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.role-group'));
+
+  function highlightRole() {
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const top = parseFloat(getComputedStyle(groups[0]).scrollMarginTop);
+    let current = 0;
+    groups.forEach((group, i) => {
+      if (group.getBoundingClientRect().top <= top + 48) current = i;
+    });
+    // On tall screens more than one section can share the final scroll position.
+    if (atEnd) {
+      const target = groups.findIndex(group => '#' + group.id === location.hash);
+      if (target >= 0 && groups[target].getBoundingClientRect().top >= top - 1) {
+        current = target;
+      } else if (window.scrollY > 0) {
+        current = groups.length - 1;
+      }
+    }
+
+    const active = links[current];
+    if (active.hasAttribute('aria-current')) return;
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    active.setAttribute('aria-current', 'location');
+    // Keep the highlighted role visible as new groups are added.
+    const strip = active.parentElement!;
+    if (strip.scrollWidth > strip.clientWidth) {
+      strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+    }
+    if (nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTop = strip.offsetTop + active.offsetTop - (nav.clientHeight - active.offsetHeight) / 2;
+    }
+  }
+
+  highlightRole();
+  window.addEventListener('scroll', highlightRole, { passive: true });
+  window.addEventListener('resize', highlightRole);
+  window.addEventListener('hashchange', highlightRole);
+</script>
