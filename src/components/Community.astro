@@ -31,6 +31,7 @@ const copy = communityPage[lang];
             <a href={`#${group.id}`}
               class="flex min-h-11 shrink-0 items-center justify-between gap-2 rounded-full px-1.5 text-xs font-medium whitespace-nowrap
                 transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal aria-[current=location]:bg-lime
+                max-[27rem]:shrink max-[27rem]:justify-center max-[27rem]:text-center max-[27rem]:whitespace-normal
                 min-[23rem]:px-2 min-[23rem]:text-[13px] min-[25rem]:text-sm sm:px-3 lg:min-h-12 lg:px-4 lg:text-base">
               {group.title[lang]}
               <span class="hidden font-mono text-sm font-normal tabular-nums text-ink/70 sm:block">{group.members.length}</span>
@@ -41,8 +42,9 @@ const copy = communityPage[lang];
 
       <div class="min-w-0 space-y-6 pt-6 lg:pt-0">
         {communityGroups.map((group, index) => (
-          <section id={group.id} aria-labelledby={`${group.id}-title`} class="role-group">
-            <h2 id={`${group.id}-title`} class="flex items-center gap-5 text-3xl leading-none font-semibold tracking-tight after:h-px after:flex-1 after:bg-ink/35 sm:text-4xl xl:text-[2.5rem]">
+          <section id={group.id} aria-labelledby={group.previousId ?? `${group.id}-title`} class="role-group">
+            {/* Old links to a renamed group land on the same heading. */}
+            <h2 id={group.previousId ?? `${group.id}-title`} class="flex scroll-mt-[inherit] items-center gap-5 text-3xl leading-none font-semibold tracking-tight after:h-px after:flex-1 after:bg-ink/35 sm:text-4xl xl:text-[2.5rem]">
               {group.title[lang]}
             </h2>
             <div class="divide-y divide-line">
@@ -175,7 +177,7 @@ const copy = communityPage[lang];
     });
     // On tall screens more than one section can share the final scroll position.
     if (atEnd) {
-      const target = groups.findIndex(group => '#' + group.id === location.hash);
+      const target = groups.findIndex(group => group.matches(':target') || group.querySelector(':target'));
       if (target >= 0 && groups[target].getBoundingClientRect().top >= top - 1) {
         current = target;
       } else if (window.scrollY > 0) {

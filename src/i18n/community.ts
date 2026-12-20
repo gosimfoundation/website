@@ -6,6 +6,7 @@ import wensongZhang from '../assets/community/wensong-zhang.png';
 import jianminWang from '../assets/community/jianmin-wang.jpg';
 import yingxiaMeng from '../assets/community/yingxia-meng.png';
 import haochenZeng from '../assets/community/haochen-zeng.jpg';
+import haoLi from '../assets/community/hao-li.png';
 import alexyKhrabrov from '../assets/community/alexy-khrabrov.jpg';
 import karolStryja from '../assets/community/karol-stryja.png';
 
@@ -25,6 +26,7 @@ type Member = {
 
 type Group = {
   id: string;
+  previousId?: string;
   title: Record<Lang, string>;
   members: Member[];
 };
@@ -33,7 +35,7 @@ export const communityPage = {
   en: {
     title: 'Community',
     intro: 'GOSIM is run by volunteers. Meet the people who bring open-source developers together across languages and borders.',
-    description: 'Meet the founders, advisors, event team and ambassadors of the GOSIM open-source community.',
+    description: 'Meet the founders, advisors, operations team and ambassadors of the GOSIM open-source community.',
     photoAlt: 'The audience at GOSIM Paris 2026.',
     sections: 'Browse by role',
     more: 'Read more',
@@ -42,7 +44,7 @@ export const communityPage = {
   zh: {
     title: '社区',
     intro: 'GOSIM 由志愿者共同运营。从筹办大会到支持开源项目，他们让世界各地的开发者有机会相识与合作。',
-    description: '认识 GOSIM 开源社区的创始人、顾问、活动团队和社区大使。',
+    description: '认识 GOSIM 开源社区的创始人、顾问、运营团队和社区大使。',
     photoAlt: 'GOSIM 巴黎 2026 大会礼堂里的听众。',
     sections: '按角色浏览',
     more: '展开简介',
@@ -146,8 +148,9 @@ export const communityGroups: Group[] = [
     ],
   },
   {
-    id: 'event-team',
-    title: { en: 'Event Team', zh: '活动团队' },
+    id: 'operations-team',
+    previousId: 'event-team',
+    title: { en: 'Operations Team', zh: '运营团队' },
     members: [
       {
         // CSDN event photo https://openvela.csdn.net/694a6ea65b9f5f31781a041d.html
@@ -180,6 +183,23 @@ export const communityGroups: Group[] = [
           name: 'Haochen Zeng',
           affiliation: 'AIBao',
           bio: 'Haochen Zeng 参与 GOSIM 基金会的大会内容策划与活动组织。他在 AIBao 担任技术项目经理，与开源 AI 开发者合作，将研究成果转化为产品。',
+        },
+      },
+      {
+        // Portrait and LinkedIn profile from https://www.bredhill.com/equipe/
+        // Role and work: https://haoeasy-ai.eu/ and https://paris2026.gosim.org/zh/speakers/hao-li/
+        image: haoLi,
+        framing: 'object-top scale-125 origin-top',
+        linkedIn: 'https://www.linkedin.com/in/hao-li-phd/',
+        en: {
+          name: 'Hao Li',
+          affiliation: 'HAOEASY AI SAS',
+          bio: 'Hao is the founder and CEO of HAOEASY AI SAS, where he develops multi-agent systems for businesses. He supports GOSIM’s operations in Europe. He has helped organize multiple editions of GOSIM Paris and invited European experts to GOSIM Shenzhen.',
+        },
+        zh: {
+          name: '李浩',
+          affiliation: 'HAOEASY AI SAS',
+          bio: '李浩博士是 HAOEASY AI SAS 创始人兼 CEO，专注于为企业开发多智能体系统。他协助 GOSIM 在欧洲的运营工作，曾多次参与筹办 GOSIM 巴黎大会，并邀请欧洲专家参加 GOSIM 深圳大会。',
         },
       },
     ],
