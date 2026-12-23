@@ -62,22 +62,7 @@ const copy = communityPage[lang];
                       <h3 class="text-2xl leading-tight font-semibold tracking-tight xl:text-[1.75rem]">{profile.name}</h3>
                       <p class="mt-0.5 text-sm text-muted xl:text-base">{profile.affiliation}</p>
                     </div>
-                    <div class="bio text-[15px]/6 text-ink/85 xl:text-base/relaxed">
-                      <p>{profile.bio}</p>
-                      {profile.more && (
-                        <details class="group mt-1">
-                          <summary class="inline-flex min-h-8 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-teal underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-                            <span class="group-open:hidden">{copy.more}</span>
-                            <span class="hidden group-open:inline">{copy.less}</span>
-                            <span class="sr-only"> · {profile.name}</span>
-                            <svg aria-hidden="true" class="size-4 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                              <path d="m5 9 7 7 7-7" />
-                            </svg>
-                          </summary>
-                          <p class="mt-1">{profile.more}</p>
-                        </details>
-                      )}
-                    </div>
+                    <p class="bio text-[15px]/6 text-ink/85 xl:text-base/relaxed">{profile.bio}</p>
                     <a href={member.linkedIn} target="_blank" rel="noopener noreferrer"
                       class="linkedin inline-flex min-h-8 w-fit items-center gap-1 text-sm font-semibold text-teal underline-offset-4 hover:underline">
                       LinkedIn

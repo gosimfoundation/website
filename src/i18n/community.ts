@@ -2,7 +2,7 @@ import type { Lang } from './ui';
 import michaelYuan from '../assets/community/michael-yuan.jpeg';
 import jiangTao from '../assets/community/jiang-tao.png';
 import billRen from '../assets/community/bill-ren.jpg';
-import wensongZhang from '../assets/community/wensong-zhang.png';
+import wensongZhang from '../assets/community/wensong-zhang.jpg';
 import jianminWang from '../assets/community/jianmin-wang.jpg';
 import yingxiaMeng from '../assets/community/yingxia-meng.png';
 import haochenZeng from '../assets/community/haochen-zeng.jpg';
@@ -14,7 +14,6 @@ type Profile = {
   name: string;
   affiliation: string;
   bio: string;
-  more?: string;
 };
 
 type Member = {
@@ -38,8 +37,6 @@ export const communityPage = {
     description: 'Meet the founders, advisors, operations team and ambassadors of the GOSIM open-source community.',
     photoAlt: 'The audience at GOSIM Paris 2026.',
     sections: 'Browse by role',
-    more: 'Read more',
-    less: 'Show less',
   },
   zh: {
     title: '社区',
@@ -47,8 +44,6 @@ export const communityPage = {
     description: '认识 GOSIM 开源社区的创始人、顾问、运营团队和社区大使。',
     photoAlt: 'GOSIM 巴黎 2026 大会礼堂里的听众。',
     sections: '按角色浏览',
-    more: '展开简介',
-    less: '收起简介',
   },
 } as const;
 
@@ -64,14 +59,12 @@ export const communityGroups: Group[] = [
         en: {
           name: 'Michael Yuan',
           affiliation: 'WasmEdge Runtime',
-          bio: 'Michael founded and maintains WasmEdge, an open-source WebAssembly runtime. In 2022, he co-founded GOSIM to help developers collaborate on open-source projects across cultures and languages.',
-          more: 'An entrepreneur and investor, Michael has founded and sold three software companies. He has written six books on software engineering, including “Open Source LLMs on Your Own Computer.” He holds a PhD in astrophysics from the University of Texas at Austin.',
+          bio: 'Michael founded and maintains WasmEdge, an open-source WebAssembly runtime. In 2022, he co-founded GOSIM to help developers collaborate on open-source projects across cultures and languages. An entrepreneur and investor, Michael has founded and sold three software companies. He has written six books on software engineering, including “Open Source LLMs on Your Own Computer.” He holds a PhD in astrophysics from the University of Texas at Austin.',
         },
         zh: {
           name: 'Michael Yuan',
           affiliation: 'WasmEdge Runtime',
-          bio: 'Michael Yuan 博士是开源 WebAssembly 运行时 WasmEdge 的创建者和维护者。2022 年，他与蒋涛共同创立 GOSIM，帮助不同语言和文化背景的开发者协作开发开源项目。',
-          more: 'Michael 是创业者和投资人，曾创办并售出三家软件公司。他著有六本软件工程书籍，包括《Open Source LLMs on Your Own Computer》。他拥有得克萨斯大学奥斯汀分校天体物理学博士学位。',
+          bio: 'Michael Yuan 博士是开源 WebAssembly 运行时 WasmEdge 的创建者和维护者。2022 年，他与蒋涛共同创立 GOSIM，帮助不同语言和文化背景的开发者协作开发开源项目。Michael 是创业者和投资人，曾创办并售出三家软件公司。他著有六本软件工程书籍，包括《Open Source LLMs on Your Own Computer》。他拥有得克萨斯大学奥斯汀分校天体物理学博士学位。',
         },
       },
       {
@@ -80,14 +73,12 @@ export const communityGroups: Group[] = [
         en: {
           name: 'Jiang Tao',
           affiliation: 'CSDN',
-          bio: 'Jiang Tao founded CSDN, a Chinese developer community, and serves as its chairman. He also founded Programmer magazine and co-founded GOSIM to connect developers in China with open-source communities worldwide.',
-          more: 'Jiang led software projects including Kingsoft Ciba and Haojie Super Player. He founded ITCAST Education and Geek Founders Ventures and has invested in more than 80 technology startups. He has also served as deputy secretary-general of the China Computer Federation.',
+          bio: 'Jiang Tao founded CSDN, a Chinese developer community, and serves as its chairman. He also founded Programmer magazine and co-founded GOSIM to connect developers in China with open-source communities worldwide. Jiang led software projects including Kingsoft Ciba and Haojie Super Player. He founded ITCAST Education and Geek Founders Ventures and has invested in more than 80 technology startups. He has also served as deputy secretary-general of the China Computer Federation.',
         },
         zh: {
           name: '蒋涛',
           affiliation: 'CSDN',
-          bio: '蒋涛是开发者社区 CSDN 的创始人兼董事长，也是《程序员》杂志的创办人。他与 Michael Yuan 共同创立 GOSIM，推动中国开发者与全球开源社区交流合作。',
-          more: '蒋涛曾主导金山词霸、豪杰超级解霸等软件项目，创办传智教育与极客帮创投，投资了 80 多家科技创业公司。他还曾担任中国计算机学会副秘书长。',
+          bio: '蒋涛是开发者社区 CSDN 的创始人兼董事长。他创办了《程序员》杂志，并与 Michael Yuan 共同创立 GOSIM，推动中国开发者与全球开源社区交流合作。蒋涛曾主导金山词霸、豪杰超级解霸等软件项目，创办传智教育与极客帮创投，投资了 80 多家科技创业公司。他还曾担任中国计算机学会副秘书长。',
         },
       },
     ],
@@ -114,19 +105,18 @@ export const communityGroups: Group[] = [
         },
       },
       {
-        // Portrait and profile from the 2025 CCF China Open Source Conference.
         image: wensongZhang,
-        framing: 'scale-[1.18]',
+        framing: 'scale-[2.1] origin-[50%_30%]',
         linkedIn: 'https://www.linkedin.com/in/wensong/',
         en: {
           name: 'Wensong Zhang',
-          affiliation: 'Linux Virtual Server',
-          bio: 'Wensong started Linux Virtual Server (LVS) in 1998 to distribute network traffic across groups of servers. He is a Fellow of the China Computer Federation and vice chair of its Open Source Development Technical Committee.',
+          affiliation: 'Founder of LVS',
+          bio: 'Dr. Wensong Zhang founded the open-source Linux Virtual Server (LVS) project. He incubates and invests in cloud-native and AI infrastructure startups. A China Computer Federation (CCF) Fellow, he serves on its Executive Council and as vice chair of its Open Source Development Committee. He was an operating partner at Hillhouse, senior vice president at DiDi, vice president at Alibaba and CTO of Alibaba Cloud. He also co-founded TelTel.',
         },
         zh: {
           name: '章文嵩',
-          affiliation: 'Linux Virtual Server',
-          bio: '章文嵩于 1998 年创立开源项目 Linux Virtual Server（LVS），让多台服务器协同分担网络流量。他是中国计算机学会（CCF）会士、CCF 开源发展技术委员会副主任。',
+          affiliation: '开源项目 LVS 创始人',
+          bio: '章文嵩博士，CCF 会士，开源项目 LVS（Linux Virtual Server）创始人。现在主要做云原生和 AI Infra 创业孵化与投资，也是 CCF 常务理事和 CCF 开源发展委员会副主任。曾任高瓴运营合伙人、滴滴出行高级副总裁、阿里副总裁和阿里云 CTO、TelTel 联合创始人。',
         },
       },
       {
@@ -180,9 +170,9 @@ export const communityGroups: Group[] = [
           bio: 'Haochen helps plan conference programs and events for the GOSIM Foundation. As a technical program manager at AIBao, he works with open-source AI developers to turn research into products.',
         },
         zh: {
-          name: 'Haochen Zeng',
+          name: '曾浩辰',
           affiliation: 'AIBao',
-          bio: 'Haochen Zeng 参与 GOSIM 基金会的大会内容策划与活动组织。他在 AIBao 担任技术项目经理，与开源 AI 开发者合作，将研究成果转化为产品。',
+          bio: '曾浩辰参与 GOSIM 基金会的大会内容策划与活动组织。他在 AIBao 担任技术项目经理，与开源 AI 开发者合作，将研究成果转化为产品。',
         },
       },
       {
